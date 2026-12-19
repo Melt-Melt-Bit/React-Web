@@ -33,10 +33,7 @@ export default function MovieClck({ movie, onBack }) {
 
         <div className="movie-description">
           <h2>Description</h2>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod,
-            nunc ut aliquam tincidunt, nunc nisl aliquam nisl.
-          </p>
+          <p>{movie.description || 'No description available.'}</p>
         </div>
 
         <div className="rating-distribution">

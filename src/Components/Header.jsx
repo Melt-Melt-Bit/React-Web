@@ -1,5 +1,6 @@
-import "./header.css"
 
+import "./header.css"
+import ProfilePic from "./ProfilePic"
 export default function Header({ query, onQuery }) {
   return (
     <header className="header">
@@ -22,8 +23,8 @@ export default function Header({ query, onQuery }) {
           aria-label="Search movies and games"
         />
       </label>
-
-      <button className="avatar" aria-label="Your profile" />
+      <ProfilePic></ProfilePic>
+      
     </header>
   )
 }

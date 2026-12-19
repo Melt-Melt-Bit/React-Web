@@ -1,14 +1,16 @@
-import './Profile.css';
-import Header from './Components/Header';
-import Footer from './Components/Footer';
+import './Profile.css'
+import Picture from './Components/ProfilePic'
+import Header from './Components/Header'
+import Footer from './Components/Footer'
+import Click from './MovieClck'
 
 
-export default function Profile({ user, onLogout }) {
-    return (
-        <main>
+function Profile() {
 
 
-        </main>
-
+return (
+    <>
+    
+    </>
     )
 }
