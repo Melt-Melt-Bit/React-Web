@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import { Link, Route, Routes } from 'react-router-dom'
 import Header from './Components/Header'
 import Footer from './Components/Footer'
 import Card from './Components/card'
 import MovieClck from './MovieClck'
 import { fetchMovies } from './lib/movies'
+import Profile from './Profile'
 
-function App() {
+function Home() {
   const [items, setItems] = useState([])
   const [isLoading, setIsLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
@@ -51,6 +53,8 @@ function App() {
         />
       ) : (
         <main className="main">
+          <Link to="/profile">Profile</Link>
+
           <nav className="category-tabs" aria-label="Media categories">
             {categories.map((tab) => (
               <button
@@ -88,4 +92,15 @@ function App() {
   )
 }
 
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/profile" element={<Profile />} />
+      <Route path="*" element={<p>Page not found.</p>} />
+    </Routes>
+  )
+}
+
 export default App
+

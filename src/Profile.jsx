@@ -1,16 +1,15 @@
+import { Link } from 'react-router-dom'
+import AvatarUpload from './Components/ProfilePic'
 import './Profile.css'
-import Picture from './Components/ProfilePic'
-import Header from './Components/Header'
-import Footer from './Components/Footer'
-import Click from './MovieClck'
-
 
 function Profile() {
-
-
-return (
-    <>
-    
-    </>
-    )
+  return (
+    <main>
+      <h1>Profile</h1>
+      <AvatarUpload size={96} />
+      <Link to="/">Back to the library</Link>
+    </main>
+  )
 }
+
+export default Profile
