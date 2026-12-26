@@ -138,3 +138,14 @@
     flex: 1;
   }
 }
+
+.actions .watchlist.added{
+  background: #43a047;
+  animation: added-pop 250ms ease-in-out;
+}
+
+@keyframes added-pop {
+  50% {
+    transform: scale(1.05);
+  }
+}

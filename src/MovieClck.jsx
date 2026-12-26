@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import './MovieClck.css'
 
 const ratings = [
@@ -7,9 +8,25 @@ const ratings = [
   { stars: 2, count: 6 },
   { stars: 1, count: 3 },
 ]
-
 export default function MovieClck({ movie, onBack }) {
+  const [isAdded, setIsAdded] = useState(() => {
+    const savedIds = JSON.parse(localStorage.getItem('watchlist') ?? '[]')
+    return savedIds.includes(movie.id)
+  })
   const highestCount = Math.max(...ratings.map((rating) => rating.count))
+
+  const addToWatchlist = () => {
+    const savedIds = JSON.parse(localStorage.getItem('watchlist') ?? '[]')
+
+    if (!savedIds.includes(movie.id)) {
+      localStorage.setItem(
+        'watchlist',
+        JSON.stringify([...savedIds, movie.id]),
+      )
+    }
+
+    setIsAdded(true)
+  }
 
   return (
     <main className="movie-details">
@@ -51,7 +68,14 @@ export default function MovieClck({ movie, onBack }) {
         </div>
 
         <div className="actions">
-          <button className="watchlist" type="button">Add to Watchlist</button>
+          <button
+            className={`watchlist${isAdded ? ' added' : ''}`}
+            type="button"
+            onClick={addToWatchlist}
+            disabled={isAdded}
+          >
+            {isAdded ? 'Added' : 'Add to Watchlist'}
+          </button>
           <button className="rate" type="button">Rate</button>
           <button className="back" type="button" onClick={onBack}>Back</button>
         </div>
