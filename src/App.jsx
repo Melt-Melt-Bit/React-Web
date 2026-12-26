@@ -7,6 +7,7 @@ import Card from './Components/card'
 import MovieClck from './MovieClck'
 import { fetchMovies } from './lib/movies'
 import Profile from './Profile'
+import Loading from './Components/Loading'
 
 function Home() {
   const [items, setItems] = useState([])
@@ -67,25 +68,32 @@ function Home() {
             ))}
           </nav>
 
-          {isLoading && <p role="status">Loading your library...</p>}
           {loadError && <p role="alert">{loadError}</p>}
 
           <section className="card-grid" aria-label="Media library">
-            {visibleItems.map((item) => (
-              <Card
-                key={item.id}
-                poster={item.poster}
-                title={item.title}
-                rating={item.rating}
-                onClick={() => setSelectedMovie(item)}
-              />
-            ))}
-            {!isLoading && !loadError && visibleItems.length === 0 && (
-              <p>No titles found. Add titles to your Supabase movies table.</p>
+            {isLoading ? (
+              <Loading />
+            ) : (
+              <>
+                {visibleItems.map((item) => (
+                  <Card
+                    key={item.id}
+                    poster={item.poster}
+                    title={item.title}
+                    rating={item.rating}
+                    onClick={() => setSelectedMovie(item)}
+                  />
+                ))}
+                {!loadError && visibleItems.length === 0 && (
+                  <p>No titles found. Add titles to your Supabase movies table.</p>
+                )}
+              </>
             )}
           </section>
         </main>
+        
       )}
+      
 
       <Footer />
     </>
